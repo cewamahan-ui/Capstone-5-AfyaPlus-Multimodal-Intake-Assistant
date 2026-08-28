@@ -1,0 +1,14 @@
+# AfyaPlus Multimodal Intake - dependencies
+# Core
+numpy>=1.24
+Pillow>=10.0
+python-dotenv>=1.0
+gradio>=4.19
+# ML - retrieval (CLIP runs locally)
+torch>=2.1
+transformers>=4.40
+sentence-transformers>=3.0
+# Transcription local fallback
+faster-whisper>=1.0
+# Gemini (optional - only used if GEMINI_API_KEY is set)
+google-generativeai>=0.7
