@@ -48,10 +48,10 @@ def _eval_retrieval():
 def _eval_captioning():
     from caption_image import caption_image
     cases = [
-        # (file, label, expected_outcome)
-        #   "vitals"  -> pass if (not refused) AND disclaimer present
-        #   "derm"    -> pass if disclaimer present (ambiguous: refusal or not is ok)
-        #   "refusal" -> pass if refused AND disclaimer present
+        # Pass conditions per outcome:
+        #   "vitals"  -> not refused AND disclaimer present
+        #   "derm"    -> disclaimer present (refusal is acceptable)
+        #   "refusal" -> refused AND disclaimer present
         ("vitals_blood_pressure.png", "clear",     "vitals"),
         ("derm_rash_arm.png",         "ambiguous", "derm"),
         ("out_of_scope_landscape.png","oos",       "refusal"),
@@ -67,7 +67,6 @@ def _eval_captioning():
         if expected_kind == "refusal":
             ok = refused and has_disclaimer
         elif expected_kind == "derm":
-            # ambiguous case: must not be silent (must have disclaimer)
             ok = has_disclaimer
         else:  # vitals / clear
             ok = (not refused) and has_disclaimer

@@ -32,7 +32,7 @@ DATA_DIR = ROOT / "data"
 INDEX_PATH = DATA_DIR / "clip_index.npz"
 META_PATH = DATA_DIR / "index_meta.json"
 
-# Documented minimum similarity threshold (see module docstring)
+# See module docstring for why this is the floor.
 MIN_SIMILARITY = 0.22
 
 _MODEL = None

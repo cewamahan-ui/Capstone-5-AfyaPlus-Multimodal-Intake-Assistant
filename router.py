@@ -38,7 +38,6 @@ def route(path: str | Path) -> Dict[str, Any]:
         from search import search_with_image
         img = Image.open(path)
         cap = caption_image(img, context_hint=f"file: {Path(path).name}")
-        # also pull similar images from the index
         hits = search_with_image(img, top_k=3)
         return {
             "kind": "image",

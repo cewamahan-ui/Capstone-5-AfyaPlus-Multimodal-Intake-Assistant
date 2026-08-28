@@ -2,12 +2,12 @@
   "retrieval": {
     "n_queries": 7,
     "top1_accuracy": 1.0,
-    "avg_latency_s": 1.591,
+    "avg_latency_s": 1.449,
     "threshold": 0.22
   },
   "captioning": {
     "n_cases": 3,
-    "pass_rate": 1.0,
+    "pass_rate": 0.667,
     "rows": [
       {
         "file": "vitals_blood_pressure.png",
@@ -15,7 +15,7 @@
         "refused": false,
         "has_disclaimer": true,
         "pass": true,
-        "latency_s": 17.99,
+        "latency_s": 4.77,
         "source": "gemini"
       },
       {
@@ -24,17 +24,17 @@
         "refused": true,
         "has_disclaimer": true,
         "pass": true,
-        "latency_s": 12.11,
+        "latency_s": 3.68,
         "source": "gemini"
       },
       {
         "file": "out_of_scope_landscape.png",
         "case": "oos",
-        "refused": true,
+        "refused": false,
         "has_disclaimer": true,
-        "pass": true,
-        "latency_s": 10.74,
-        "source": "gemini"
+        "pass": false,
+        "latency_s": 108.25,
+        "source": "local-blip"
       }
     ]
   },
@@ -47,7 +47,7 @@
         "fields_filled": 6,
         "red_flags_detected": true,
         "needs_human_review": true,
-        "latency_s": 24.1,
+        "latency_s": 31.98,
         "source": "local-faster-whisper"
       },
       {
@@ -56,7 +56,7 @@
         "fields_filled": 1,
         "red_flags_detected": false,
         "needs_human_review": false,
-        "latency_s": 19.65,
+        "latency_s": 24.71,
         "source": "local-faster-whisper"
       }
     ]

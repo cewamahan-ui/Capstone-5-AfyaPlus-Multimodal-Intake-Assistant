@@ -29,9 +29,7 @@ DISCLAIMER_AUDIO = (
     "A clinician must review before any clinical decision is made."
 )
 
-# Regex to scrub any accidental API key / full URL fragments out of
-# user-facing safety notes. We never want a key (or even a partial
-# key) to leak into the Gradio UI.
+# Defensive: keep API keys and full URLs out of the UI.
 _URL_RE = re.compile(r"https?://\S+")
 _KEY_RE = re.compile(r"(?:key=)?(?:AIza|AQ)[A-Za-z0-9._\-]+")
 

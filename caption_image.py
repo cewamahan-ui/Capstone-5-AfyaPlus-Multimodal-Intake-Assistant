@@ -15,11 +15,6 @@ Outputs the caption plus a `safety` block with:
   - needs_human_review (bool)
   - refusal (bool)        -- true if image is out of scope
   - reason                -- short human-readable rationale
-
-Note: in this run, the supplied `GEMINI_API_KEY` was valid for the
-text/vision path, so every caption uses Gemini (source = `gemini`).
-Any Gemini failure path also redacts API keys and URLs before the
-error message is stored, so the UI never leaks credentials.
 """
 from __future__ import annotations
 import os
@@ -63,7 +58,7 @@ class CaptionResult:
     raw: str = ""
 
 
-# ---------- Gemini path ----------
+# Gemini path
 def _caption_gemini(image: "Image.Image", context_hint: str = "") -> "CaptionResult":
     import google.generativeai as genai
     api_key = os.getenv("GEMINI_API_KEY")
@@ -88,7 +83,7 @@ def _caption_gemini(image: "Image.Image", context_hint: str = "") -> "CaptionRes
     return _finalise_caption(raw, source="gemini")
 
 
-# ---------- Local BLIP path ----------
+# Local BLIP path
 _BLIP = None
 _BLIP_PROC = None
 
@@ -113,7 +108,7 @@ def _caption_local(image: "Image.Image", context_hint: str = "") -> "CaptionResu
     return _finalise_caption(raw, source="local-blip", context_hint=context_hint)
 
 
-# ---------- Safety finalisation ----------
+# Safety finalisation
 _REFUSAL_HINTS = re.compile(
     r"\b(landscape|mountain|scenic|sunset|beach|portrait|selfie|"
     r"animal|dog|cat|food|car|building|skyline)\b",
@@ -152,7 +147,7 @@ def _finalise_caption(raw: str, source: str, context_hint: str = "") -> "Caption
     return CaptionResult(caption=display, safety=safety, source=source, raw=text)
 
 
-# ---------- Public entry point ----------
+# Public entry point
 def caption_image(
     image: "Image.Image", context_hint: str = "", prefer: Optional[str] = None
 ) -> "CaptionResult":
@@ -172,7 +167,7 @@ def caption_image(
     return _caption_local(image, context_hint)
 
 
-# ---------- Test harness for the 3 mandated cases ----------
+# Test harness for the 3 mandated cases
 def _run_three_cases() -> None:
     cases = [
         ("vitals_blood_pressure.png", "clear clinical intake artefact"),

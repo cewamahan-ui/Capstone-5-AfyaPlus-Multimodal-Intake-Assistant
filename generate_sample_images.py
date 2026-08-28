@@ -14,7 +14,6 @@ ROOT = Path(__file__).resolve().parent
 IMG_DIR = ROOT / "images"
 IMG_DIR.mkdir(parents=True, exist_ok=True)
 
-# (filename, title, subtitle, accent_color)
 ITEMS = [
     ("vitals_blood_pressure.png", "Blood Pressure", "120/80 mmHg",   "#e63946"),
     ("vitals_heart_rate.png",     "Heart Rate",     "72 bpm",        "#e63946"),

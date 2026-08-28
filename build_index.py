@@ -28,10 +28,9 @@ IMG_DIR = ROOT / "images"
 DATA_DIR = ROOT / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
-# Use a small, fast CLIP model that runs on CPU
+# Small, fast CLIP that runs on CPU.
 MODEL_NAME = "clip-ViT-B-32"
 
-# Human-readable captions shown alongside each image in the UI
 CAPTIONS = {
     "vitals_blood_pressure.png": "Blood pressure reading on intake form",
     "vitals_heart_rate.png":     "Heart rate measurement from clinic intake",

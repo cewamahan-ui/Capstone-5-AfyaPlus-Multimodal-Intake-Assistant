@@ -12,12 +12,6 @@ Path selection (auto-detected):
 Tested on the bundled samples `audio/intake_sample_en.wav` and
 `audio/intake_sample_alt.wav` (the second is English in a different
 SAPI5 voice, labelled as "accented English").
-
-Note: in this run, the supplied `GEMINI_API_KEY` did not have the
-audio-upload entitlement, so every transcript is produced by
-`faster-whisper` (source = `local-faster-whisper`). The Gemini code
-path is still in the file and will be used automatically if a key
-with audio permission is provided.
 """
 from __future__ import annotations
 import json
@@ -68,15 +62,14 @@ class TranscriptionResult:
     safety_note: str = ""
 
 
-# ---------- Gemini path (transcribe + extract in one call) ----------
+# Gemini path (transcribe + extract in one call)
 def _transcribe_and_extract_gemini(audio_path: Path) -> Dict[str, Any]:
     import google.generativeai as genai
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY not set")
     genai.configure(api_key=api_key)
-    # Use the dedicated transcribe model for audio, and a chat-style
-    # extraction prompt that asks for the structured JSON.
+    # Dedicated transcribe model; the schema for fields is in the prompt below.
     model = genai.GenerativeModel(model_name="gemini-3.5-transcribe")
 
     audio_file = genai.upload_file(path=str(audio_path))
@@ -105,7 +98,7 @@ def _transcribe_and_extract_gemini(audio_path: Path) -> Dict[str, Any]:
     }
 
 
-# ---------- faster-whisper path ----------
+# faster-whisper path
 _FW = None
 
 
@@ -124,7 +117,7 @@ def _transcribe_local(audio_path: Path) -> Dict[str, Any]:
     return {"text": text.strip(), "language": info.language or "unknown"}
 
 
-# ---------- Field extraction (local fallback) ----------
+# Field extraction (local fallback)
 def _extract_local(text: str, language: str) -> Dict[str, Any]:
     """Deterministic, conservative extractor used when no LLM is available."""
     t = text.lower()
@@ -191,7 +184,7 @@ def _normalise_fields(obj: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-# ---------- Public entry point ----------
+# Public entry point
 def transcribe_audio(
     audio_path: str | Path, prefer: Optional[str] = None
 ) -> TranscriptionResult:
@@ -235,7 +228,7 @@ def transcribe_audio(
     )
 
 
-# ---------- Test harness ----------
+# Test harness
 def _self_test() -> None:
     audio_dir = Path(__file__).resolve().parent / "audio"
     candidates = ["intake_sample_en.wav", "intake_sample.wav", "intake_sample_alt.wav"]
